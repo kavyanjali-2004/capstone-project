@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Farming Technology Module</title>
+
+<style>
+body{
+    margin:0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg,#e8f5e9,#f1f8e9);
+}
+
+header{
+    background:#2e7d32;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+select{
+    padding:6px;
+    border-radius:5px;
+    border:none;
+}
+
+.container{
+    padding:30px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    transition:transform 0.3s;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.icon{
+    font-size:45px;
+    text-align:center;
+}
+
+h3{
+    text-align:center;
+    color:#2e7d32;
+}
+
+p{
+    font-size:14px;
+    line-height:1.6;
+    text-align:justify;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:15px;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:#2e7d32;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#1b5e20;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    background:#2e7d32;
+    color:white;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2 id="title">Farming Technology</h2>
+    <select onchange="changeLang(this.value)">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिंदी</option>
+    </select>
+</header>
+
+<div class="container">
+
+<!-- CARD 1 -->
+<div class="card">
+    <div>
+        <div class="icon">💧</div>
+        <h3 id="h1">Smart Irrigation</h3>
+        <p id="p1">
+            This feature helps farmers understand water usage efficiently.
+            It reduces water wastage and electricity cost.
+        </p>
+    </div>
+    <button class="btn" onclick="location.href='smart_irrigation.html'">View Details</button>
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+    <div>
+        <div class="icon">💰</div>
+        <h3 id="h2">Expense & Profit Tracker</h3>
+        <p id="p2">
+            Farmers can track seed, fertilizer, labor and transport expenses.
+        </p>
+    </div>
+    <button class="btn" onclick="location.href='expense-tracker.html'">View Details</button>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+    <div>
+        <div class="icon">📈</div>
+        <h3 id="h3">Market Price Awareness</h3>
+        <p id="p3">
+            Displays crop prices from different markets.
+        </p>
+    </div>
+    <button class="btn" onclick="location.href='market-prices.html'">View Details</button>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+    <div>
+        <div class="icon">🏛️</div>
+        <h3 id="h4">Government Schemes</h3>
+        <p id="p4">
+            Information about government schemes and subsidies.
+        </p>
+    </div>
+    <button class="btn" onclick="location.href='govt-schemes.html'">View Details</button>
+</div>
+
+<!-- CARD 5 -->
+<div class="card">
+    <div>
+        <div class="icon">🚜</div>
+        <h3 id="h5">Modern Equipment</h3>
+        <p id="p5">
+            Introduces modern tools like drip irrigation and solar pumps.
+        </p>
+    </div>
+    <button class="btn" onclick="location.href='modern-equipment.html'">View Details</button>
+</div>
+
+<!-- CARD 6 -->
+<div class="card">
+    <div>
+        <div class="icon">☁️</div>
+        <h3 id="h6">Weather Alerts</h3>
+        <p id="p6">
+            Alerts about rain, heat and climate changes.
+        </p>
+    </div>
+    <button class="btn" onclick="location.href='weather-alerts.html'">View Details</button>
+</div>
+
+</div>
+
+<div class="footer">
+    DeshSkill Hub – Farming Technology Module
+</div>
+
+<script>
+const data={
+en:{
+title:"Farming Technology",
+h1:"Smart Irrigation",
+p1:"This feature helps farmers understand water usage efficiently.",
+h2:"Expense & Profit Tracker",
+p2:"Farmers can track farming expenses and income.",
+h3:"Market Price Awareness",
+p3:"Displays crop prices from different markets.",
+h4:"Government Schemes",
+p4:"Shows government schemes and subsidies.",
+h5:"Modern Equipment",
+p5:"Introduces modern farming tools.",
+h6:"Weather Alerts",
+p6:"Provides weather alerts and warnings."
+},
+te:{
+title:"వ్యవసాయ సాంకేతికత",
+h1:"స్మార్ట్ సాగునీరు",
+p1:"నీటి వినియోగాన్ని తగ్గించడంలో సహాయపడుతుంది.",
+h2:"ఖర్చు & లాభాల లెక్కింపు",
+p2:"వ్యవసాయ ఖర్చులు మరియు లాభాలను చూపిస్తుంది.",
+h3:"మార్కెట్ ధరలు",
+p3:"వివిధ మార్కెట్ల ధరలు చూపిస్తుంది.",
+h4:"ప్రభుత్వ పథకాలు",
+p4:"ప్రభుత్వ పథకాల సమాచారం.",
+h5:"ఆధునిక పరికరాలు",
+p5:"ఆధునిక వ్యవసాయ పరికరాలు.",
+h6:"వాతావరణ హెచ్చరికలు",
+p6:"వాతావరణ సమాచారం ఇస్తుంది."
+},
+hi:{
+title:"कृषि प्रौद्योगिकी",
+h1:"स्मार्ट सिंचाई",
+p1:"पानी की बचत में मदद करता है।",
+h2:"खर्च और लाभ",
+p2:"खेती के खर्च और आय की जानकारी।",
+h3:"बाजार मूल्य",
+p3:"फसलों के बाजार मूल्य दिखाता है।",
+h4:"सरकारी योजनाएं",
+p4:"सरकारी योजनाओं की जानकारी।",
+h5:"आधुनिक उपकरण",
+p5:"आधुनिक कृषि उपकरण।",
+h6:"मौसम चेतावनी",
+p6:"मौसम की जानकारी देता है।"
+}
+};
+
+function changeLang(lang){
+for(let key in data[lang]){
+document.getElementById(key).innerText=data[lang][key];
+}
+}
+</script>
+
+</body>
+</html>

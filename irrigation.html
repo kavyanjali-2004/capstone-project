@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Irrigation | DeshSkill Hub</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7f3;
+}
+
+/* HERO */
+.hero {
+    background: url("images/irrigation-banner.jpg") center/cover no-repeat;
+    height: 300px;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.hero-text {
+    position: relative;
+    color: white;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hero-text h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 18px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    height: 260px;
+    border-radius: 18px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: white;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    border-radius: 18px;
+}
+
+.card-content {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 2;
+}
+
+.card-content h3 {
+    margin: 0 0 8px;
+}
+
+.card-content p {
+    font-size: 14px;
+}
+
+/* DETAIL BOX */
+.details {
+    display: none;
+    margin-top: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.details h2 {
+    color: #1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-text">
+        <h1>Smart Irrigation Technology</h1>
+        <p>Modern water management for today’s farmers</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- FEATURE CARDS -->
+    <div class="cards">
+
+        <div class="card" style="background-image:url('images/sensor.jpg')" onclick="showDetails('sensor')">
+            <div class="card-content">
+                <h3>Sensor-Based Irrigation</h3>
+                <p>Automatic watering using soil sensors</p>
+            </div>
+        </div>
+
+        <div class="card" style="background-image:url('images/mobile-control.jpg')" onclick="showDetails('mobile')">
+            <div class="card-content">
+                <h3>Mobile Motor Control</h3>
+                <p>Operate water pumps using mobile phones</p>
+            </div>
+        </div>
+
+        <div class="card" style="background-image:url('images/water-analytics.jpg')" onclick="showDetails('analytics')">
+            <div class="card-content">
+                <h3>Water Usage Analytics</h3>
+                <p>Track water usage & reduce wastage</p>
+            </div>
+        </div>
+
+        <div class="card" style="background-image:url('images/subsidy.jpg')" onclick="showDetails('subsidy')">
+            <div class="card-content">
+                <h3>Govt Subsidy Guidance</h3>
+                <p>Support for drip & sprinkler systems</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DETAILS -->
+    <div class="details" id="detailsBox"></div>
+
+</div>
+
+<script>
+function showDetails(type) {
+    const box = document.getElementById("detailsBox");
+    box.style.display = "block";
+
+    if (type === "sensor") {
+        box.innerHTML = `
+        <h2>Sensor-Based Irrigation</h2>
+        <p>
+        Soil moisture sensors automatically detect water levels
+        and supply water only when required. This reduces water
+        wastage and improves crop yield.
+        </p>`;
+    }
+
+    if (type === "mobile") {
+        box.innerHTML = `
+        <h2>Mobile Motor Control</h2>
+        <p>
+        Farmers can turn irrigation motors ON/OFF using mobile phones,
+        reducing physical effort and electricity wastage.
+        </p>`;
+    }
+
+    if (type === "analytics") {
+        box.innerHTML = `
+        <h2>Water Usage Analytics</h2>
+        <p>
+        Displays daily and monthly water usage patterns helping
+        farmers make informed irrigation decisions.
+        </p>`;
+    }
+
+    if (type === "subsidy") {
+        box.innerHTML = `
+        <h2>Government Subsidy Support</h2>
+        <p>
+        Provides information on government schemes supporting
+        drip irrigation, sprinklers, and smart farming tools.
+        </p>`;
+    }
+
+    window.scrollTo({ top: box.offsetTop - 50, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
